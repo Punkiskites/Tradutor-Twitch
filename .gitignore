@@ -1,0 +1,10 @@
+﻿__pycache__/
+.venv/
+.pytest_cache/
+chat_config.json
+.superpowers/
+*.pyc
+models/
+ultimo_canal.txt
+settings.json
+tradutor.log
