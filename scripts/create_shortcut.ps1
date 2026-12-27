@@ -1,4 +1,4 @@
-# Cria (ou atualiza) o atalho "Tradutor Twitch" na área de trabalho, com o ícone.
+﻿# Cria (ou atualiza) o atalho "Tradutor Twitch" na área de trabalho, com o ícone.
 $root = Split-Path -Parent $PSScriptRoot
 $desktop = [Environment]::GetFolderPath('Desktop')
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $desktop 'Tradutor Twitch.lnk'))
