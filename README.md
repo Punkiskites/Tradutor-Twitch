@@ -2,19 +2,22 @@
 
 Legendas em português, em tempo real, do áudio da live que sai do PC.
 
-## Instalar (primeira vez)
-Precisa de Windows 10/11 e do [Python 3.11](https://www.python.org/downloads/). Placa NVIDIA é recomendada;
-sem ela o programa roda na CPU, mais devagar.
+## Instalar
+Windows 10 ou 11. Não precisa instalar mais nada.
 
-1. Nesta página, clique em **Code → Download ZIP** e extraia a pasta.
-2. Dê dois cliques em `instalar.bat` e espere terminar. Ele baixa alguns GB (bibliotecas e tradutores).
-3. Se o Windows avisar que o arquivo veio da internet, confira que é este repositório antes de permitir.
+1. Baixe o **[TradutorTwitch-Setup.exe](https://github.com/Punkiskites/Tradutor-Twitch/releases/latest/download/TradutorTwitch-Setup.exe)** (cerca de 1,2 GB).
+2. Dê dois cliques nele e clique em **Instalar**.
+3. Se aparecer "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**
+   (o instalador não tem assinatura digital paga).
 
 ## Como usar
-1. Dê dois cliques no atalho **Tradutor Twitch** da área de trabalho (ou em `iniciar.bat`) (a primeira vez ainda baixa o modelo de transcrição).
+1. Abra o **Tradutor Twitch** pelo ícone da área de trabalho. Na primeira vez ele baixa os modelos da internet e
+   demora alguns minutos; espere a mensagem "carregando modelos" sumir.
 2. Abra a live. As legendas aparecem na janela translúcida.
 3. Arraste pela barra de cima; redimensione pelo canto ◢.
 4. Menu **≡** (canto da janela) tem todas as opções; atalhos abaixo.
+
+Placa de vídeo NVIDIA deixa as legendas rápidas; sem ela o programa funciona, com mais atraso.
 
 ## Ajustes
 Em `config.py`: `whisper_model` (`small`, `medium`), `hotkey_interact`, `hotkey_top`, `hotkey_borders`, `hotkey_type`, `hotkey_mic`. Opacidade, tamanho do texto, posição e bordas ficam salvos em `settings.json`.
@@ -22,8 +25,7 @@ Em `config.py`: `whisper_model` (`small`, `medium`), `hotkey_interact`, `hotkey_
 ## Idiomas da live
 Menu **≡ → Idioma da live**: Inglês (padrão), Espanhol, Russo, Francês, Alemão e Japonês. A escolha vale para as
 legendas e para o chat lateral e fica salva. A tradução passa pelo inglês (ex.: espanhol → inglês → português), então
-frases muito coloquiais podem sair menos naturais. O idioma não é detectado sozinho: escolha o da live. Os pacotes de
-tradução já foram baixados; para baixar de novo: `.venv\Scripts\python scripts\install_languages.py`.
+frases muito coloquiais podem sair menos naturais. O idioma não é detectado sozinho: escolha o da live. Na primeira vez que você escolhe um idioma, o programa baixa o pacote de tradução dele.
 
 ## Falar em português (microfone)
 Clique no botão **🎤** ao lado da caixa de digitação, ou use **Ctrl+Alt+M** (funciona de qualquer programa), e fale.
@@ -67,3 +69,8 @@ Ao clicar em **Copiar**, o texto vai para a área de transferência e a caixa é
   bordas: só a caixa aparece, as bordas não voltam. **Esc** fecha a caixa e devolve o foco ao programa anterior; se você
   clicar em outro programa ela também fecha. Funciona até no modo Interativo desligado.
 - Fundo e letras têm opacidade separada. Tudo que você ajusta é lembrado na próxima vez.
+
+## Para quem programa
+Python 3.11: `py -3.11 -m venv .venv`, `.venv\Scripts\pip install -r requirements.txt`,
+`.venv\Scripts\python scripts\download_yamnet.py`, `.venv\Scripts\python main.py`.
+O instalador é gerado com PyInstaller e Inno Setup 6: `.venv\Scripts\python packaging\build.py`.

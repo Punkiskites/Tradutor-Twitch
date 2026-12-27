@@ -8,3 +8,5 @@ models/
 ultimo_canal.txt
 settings.json
 tradutor.log
+dist/
+build_tmp/

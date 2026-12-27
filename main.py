@@ -1,8 +1,11 @@
 import ctypes
 import logging
+import os
+import sys
 import threading
 import traceback
 
+from app_env import ensure_streams, use_app_dir
 from audio_capture import LoopbackCapture
 from chat import ChatComposer
 from config import load_config
@@ -113,7 +116,7 @@ def main() -> None:
         language_state=language, voice=voice,
     )
     ref["ov"] = overlay
-    overlay.set_status("carregando modelos…")
+    overlay.set_status("carregando modelos… na primeira vez baixa da internet e demora alguns minutos")
 
     def boot():
         try:
@@ -146,4 +149,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    ensure_streams()
+    if len(sys.argv) > 2 and sys.argv[1] == "--autoteste":
+        target = os.path.abspath(sys.argv[2])
+        use_app_dir()
+        import selftest
+        sys.exit(selftest.run(target))
+    use_app_dir()
     main()
