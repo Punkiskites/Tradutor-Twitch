@@ -59,3 +59,17 @@ def test_transcriber_uses_the_explicit_language_then_the_state_then_english():
     tr.transcribe(audio)
     tr.transcribe(audio, language="pt")
     assert seen == ["en", "fr", "pt"]
+
+
+def test_warm_up_translates_once_and_never_raises():
+    from languages import warm_up
+
+    calls = []
+
+    class Fake:
+        def translate(self, text):
+            calls.append(text)
+            raise RuntimeError("sem pacote")
+
+    warm_up(Fake())
+    assert len(calls) == 1 and calls[0].strip()

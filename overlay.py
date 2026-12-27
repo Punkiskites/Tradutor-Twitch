@@ -1,5 +1,6 @@
 import ctypes
 import ctypes.wintypes
+import os
 import queue
 import threading
 import time
@@ -48,6 +49,8 @@ def _pretty(hotkey: str) -> str:
     return "+".join(p.upper() if (p.startswith("f") and p[1:].isdigit()) or len(p) == 1 else p.capitalize()
                     for p in hotkey.split("+"))
 
+
+ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.ico")
 
 class Overlay:
     HIDE_DELAY_S = 0.8
@@ -104,6 +107,10 @@ class Overlay:
 
         self.root = root = tk.Tk()
         root.title("Tradutor ao vivo")
+        try:
+            root.iconbitmap(default=ICON_PATH)
+        except tk.TclError:
+            pass
         root.overrideredirect(True)
         root.attributes("-topmost", True)
         root.configure(bg=KEY)

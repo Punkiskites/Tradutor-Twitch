@@ -1,3 +1,4 @@
+import ctypes
 import logging
 import threading
 import traceback
@@ -5,7 +6,7 @@ import traceback
 from audio_capture import LoopbackCapture
 from chat import ChatComposer
 from config import load_config
-from languages import LanguageState, SwitchableTranslator
+from languages import LanguageState, SwitchableTranslator, warm_up
 from mic import MicRecorder, VoiceInput
 from music_gate import MusicGate
 from overlay import Overlay
@@ -51,6 +52,14 @@ def save_last_channel(channel: str) -> None:
         pass
 
 
+def set_app_id() -> None:
+    """Faz a barra de tarefas usar o ícone do programa em vez do ícone do Python."""
+    try:
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("TradutorTwitch")
+    except Exception:
+        pass
+
+
 def setup_logging() -> None:
     logging.basicConfig(filename="tradutor.log", filemode="w", level=logging.INFO, encoding="utf-8",
                         format="%(asctime)s %(levelname)s %(message)s")
@@ -64,6 +73,7 @@ def setup_logging() -> None:
 
 
 def main() -> None:
+    set_app_id()
     setup_logging()
     cfg = load_config()
     state = {"pipeline": None, "capture": None}
@@ -110,6 +120,7 @@ def main() -> None:
             transcriber = Transcriber(cfg, language_state=language)
             holder["transcriber"] = transcriber
             translator = SwitchableTranslator(language, "pb")
+            warm_up(translator)
             try:
                 gate = MusicGate()
             except Exception:

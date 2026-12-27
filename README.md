@@ -11,7 +11,7 @@ sem ela o programa roda na CPU, mais devagar.
 3. Se o Windows avisar que o arquivo veio da internet, confira que é este repositório antes de permitir.
 
 ## Como usar
-1. Dê dois cliques em `iniciar.bat` (a primeira vez ainda baixa o modelo de transcrição).
+1. Dê dois cliques no atalho **Tradutor Twitch** da área de trabalho (ou em `iniciar.bat`) (a primeira vez ainda baixa o modelo de transcrição).
 2. Abra a live. As legendas aparecem na janela translúcida.
 3. Arraste pela barra de cima; redimensione pelo canto ◢.
 4. Menu **≡** (canto da janela) tem todas as opções; atalhos abaixo.

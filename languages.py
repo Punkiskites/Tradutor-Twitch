@@ -1,3 +1,4 @@
+import logging
 import threading
 
 LIVE_LANGUAGES = {
@@ -25,6 +26,14 @@ class LanguageState:
         if code not in LIVE_LANGUAGES:
             raise ValueError(f"idioma não suportado: {code}")
         self._code = code
+
+
+def warm_up(translator) -> None:
+    """Carrega o tradutor antes da primeira legenda (a primeira tradução leva vários segundos)."""
+    try:
+        translator.translate("Hello.")
+    except Exception:
+        logging.getLogger("tradutor").exception("aquecimento do tradutor falhou")
 
 
 class SwitchableTranslator:
