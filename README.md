@@ -5,14 +5,14 @@ Legendas em português, em tempo real, do áudio da live que sai do PC.
 ## Instalar
 Windows 10 ou 11. Não precisa instalar mais nada.
 
-1. Baixe o **[TradutorTwitch-Setup.exe](https://github.com/Punkiskites/Tradutor-Twitch/releases/latest/download/TradutorTwitch-Setup.exe)** (cerca de 1,2 GB).
+1. Baixe o **[TradutorTwitch-Setup.exe](https://github.com/Punkiskites/Tradutor-Twitch/releases/latest/download/TradutorTwitch-Setup.exe)** (cerca de 1,9 GB).
 2. Dê dois cliques nele e clique em **Instalar**.
 3. Se aparecer "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**
    (o instalador não tem assinatura digital paga).
 
 ## Como usar
-1. Abra o **Tradutor Twitch** pelo ícone da área de trabalho. Na primeira vez ele baixa os modelos da internet e
-   demora alguns minutos; espere a mensagem "carregando modelos" sumir.
+1. Abra o **Tradutor Twitch** pelo ícone da área de trabalho e espere "carregando modelos" sumir.
+   Inglês e espanhol já vêm dentro do programa e funcionam sem baixar nada.
 2. Abra a live. As legendas aparecem na janela translúcida.
 3. Arraste pela barra de cima; redimensione pelo canto ◢.
 4. Menu **≡** (canto da janela) tem todas as opções; atalhos abaixo.
@@ -25,7 +25,7 @@ Em `config.py`: `whisper_model` (`small`, `medium`), `hotkey_interact`, `hotkey_
 ## Idiomas da live
 Menu **≡ → Idioma da live**: Inglês (padrão), Espanhol, Russo, Francês, Alemão e Japonês. A escolha vale para as
 legendas e para o chat lateral e fica salva. A tradução passa pelo inglês (ex.: espanhol → inglês → português), então
-frases muito coloquiais podem sair menos naturais. O idioma não é detectado sozinho: escolha o da live. Na primeira vez que você escolhe um idioma, o programa baixa o pacote de tradução dele.
+frases muito coloquiais podem sair menos naturais. O idioma não é detectado sozinho: escolha o da live. Russo, francês, alemão e japonês são baixados na primeira vez que você escolhe o idioma.
 
 ## Falar em português (microfone)
 Clique no botão **🎤** ao lado da caixa de digitação, ou use **Ctrl+Alt+M** (funciona de qualquer programa), e fale.

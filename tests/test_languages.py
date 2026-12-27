@@ -71,5 +71,5 @@ def test_warm_up_translates_once_and_never_raises():
             calls.append(text)
             raise RuntimeError("sem pacote")
 
-    warm_up(Fake())
+    assert warm_up(Fake()) is False
     assert len(calls) == 1 and calls[0].strip()

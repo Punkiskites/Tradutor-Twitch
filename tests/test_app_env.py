@@ -26,3 +26,25 @@ def test_missing_console_streams_accept_writes(monkeypatch):
     app_env.ensure_streams()
     sys.stdout.write("barra de progresso ▇\n")
     sys.stderr.write("aviso\n")
+
+
+def test_installed_app_points_every_model_folder_inside_itself(tmp_path, monkeypatch):
+    for var in ("XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "TradutorTwitch.exe"))
+    monkeypatch.chdir(tmp_path)
+    app_env.use_app_dir()
+    data = os.path.join(os.getcwd(), "data")
+    assert os.environ["XDG_DATA_HOME"] == data
+    assert os.environ["XDG_CACHE_HOME"].startswith(data)
+    assert os.environ["XDG_CONFIG_HOME"].startswith(data)
+
+
+def test_bundled_whisper_is_used_when_present(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert app_env.whisper_source("small") == "small"
+    folder = tmp_path / "data" / "whisper-small"
+    folder.mkdir(parents=True)
+    (folder / "model.bin").write_bytes(b"x")
+    assert os.path.samefile(app_env.whisper_source("small"), folder)

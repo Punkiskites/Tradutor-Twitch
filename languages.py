@@ -28,12 +28,14 @@ class LanguageState:
         self._code = code
 
 
-def warm_up(translator) -> None:
+def warm_up(translator) -> bool:
     """Carrega o tradutor antes da primeira legenda (a primeira tradução leva vários segundos)."""
     try:
         translator.translate("Hello.")
+        return True
     except Exception:
         logging.getLogger("tradutor").exception("aquecimento do tradutor falhou")
+        return False
 
 
 class SwitchableTranslator:

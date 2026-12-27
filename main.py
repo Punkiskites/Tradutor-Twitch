@@ -9,7 +9,7 @@ from app_env import ensure_streams, use_app_dir
 from audio_capture import LoopbackCapture
 from chat import ChatComposer
 from config import load_config
-from languages import LanguageState, SwitchableTranslator, warm_up
+from languages import LIVE_LANGUAGES, LanguageState, SwitchableTranslator, warm_up
 from mic import MicRecorder, VoiceInput
 from music_gate import MusicGate
 from overlay import Overlay
@@ -106,6 +106,17 @@ def main() -> None:
         on_text=lambda t: ref["ov"].set_voice_text(t),
         on_error=lambda m: ref["ov"].set_voice_error(m),
     )
+    def on_language(code):
+        """Baixa/carrega o tradutor do idioma escolhido avisando na barra, em vez de ficar mudo."""
+        name = LIVE_LANGUAGES[code]
+        ref["ov"].set_status(f"preparando o tradutor de {name}… (pode baixar da internet)")
+
+        def work():
+            ok = warm_up(SwitchableTranslator(LanguageState(code), "pb"))
+            ref["ov"].set_status("" if ok else f"não consegui preparar o {name}: confira a internet")
+
+        threading.Thread(target=work, daemon=True).start()
+
     overlay = Overlay(
         cfg, on_close=on_close,
         chat=ChatComposer(LazyTranslator("pb", "en")), sender=sender,
@@ -113,7 +124,7 @@ def main() -> None:
         default_channel=load_last_channel(settings.channel if settings else ""),
         on_channel=save_last_channel,
         settings=ui, on_settings=save_ui_settings,
-        language_state=language, voice=voice,
+        language_state=language, on_language=on_language, voice=voice,
     )
     ref["ov"] = overlay
     overlay.set_status("carregando modelos… na primeira vez baixa da internet e demora alguns minutos")
@@ -156,4 +167,11 @@ if __name__ == "__main__":
         import selftest
         sys.exit(selftest.run(target))
     use_app_dir()
-    main()
+    try:
+        main()
+    except Exception:
+        logging.getLogger("tradutor").exception("o programa fechou com erro")
+        ctypes.windll.user32.MessageBoxW(
+            None, "O Tradutor Twitch não conseguiu abrir.\n\nReinicie o computador e tente de novo. "
+                  "Se continuar, instale o programa novamente.", "Tradutor Twitch", 0x10)
+        sys.exit(1)

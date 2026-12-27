@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 
+from app_env import whisper_source
 from config import Config
 
 HALLUCINATIONS = ("thanks for watching", "thank you for watching", "subscribe")
@@ -39,13 +40,14 @@ class Transcriber:
         self.language_state = language_state
         self._lock = threading.Lock()  # a live e o microfone usam o mesmo modelo
         _add_nvidia_dll_dirs()
+        model = whisper_source(cfg.whisper_model)
         warmup = np.zeros(cfg.sample_rate, dtype=np.float32)
         try:
-            self._model = WhisperModel(cfg.whisper_model, device="cuda", compute_type="float16")
+            self._model = WhisperModel(model, device="cuda", compute_type="float16")
             list(self._model.transcribe(warmup)[0])
             self.device = "cuda"
         except Exception:
-            self._model = WhisperModel(cfg.whisper_model, device="cpu", compute_type="int8")
+            self._model = WhisperModel(model, device="cpu", compute_type="int8")
             self.device = "cpu"
 
     def transcribe(self, audio: np.ndarray, language: str | None = None) -> str:
